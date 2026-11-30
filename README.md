@@ -1,17 +1,37 @@
-## Umbrel Community App Store Template
+# nicolux2006 Umbrel App Store
 
-This repository is a template to create an Umbrel Community App Store. These additional app stores allow developers to distribute applications without submitting to the [Official Umbrel App Store](https://github.com/getumbrel/umbrel-apps).
+Community applications for umbrelOS, maintained by nicolux2006.
 
-## How to use:
+## Included apps
 
-1. Start by clicking the "Use this template" button located above.
-2. Assign an ID and name to your app store within the `umbrel-app-store.yml` file. This file specifies two important attributes:
-    - `id` - Acts as a unique prefix for every app within your Community App Store. You must start your application's ID with your app store's ID. For instance, in this template, the app store ID is `sparkles`, and there's an app named `hello world`. Consequently, the app's ID should be: `sparkles-hello-world`.
-    - `name` - This is the name of the Community App Store displayed in the umbrelOS UI.
-3. Change the name of the `sparkles-hello-world` folder to match your app's ID. The app ID is for you to decide. For example, if your app store ID is `whistles`, and your app is named My Video Downloader, you could set its app ID to `whistles-my-video-downloader`, and rename the folder accordingly.
-4. Next, enter your app's listing details in the `whistles-my-video-downloader/umbrel-app.yml`. These are displayed in the umbrelOS UI.
-5. Include the necessary Docker services in `whistles-my-video-downloader/docker-compose.yml`.
-6. That's it! Your Community App Store, featuring your unique app, is now set up and ready to go. To use your Community App Store, you can add its GitHub url the umbrelOS user interface as shown in the following demo:
+- **Z-Wave JS UI**: Z-Wave network management for the Aeotec Z-Stick 10 Pro.
 
+## Install
 
-https://user-images.githubusercontent.com/10330103/197889452-e5cd7e96-3233-4a09-b475-94b754adc7a3.mp4
+1. Open the App Store in umbrelOS.
+2. Open the menu in the top-right corner.
+3. Select **Community App Stores**.
+4. Add this repository:
+   `https://github.com/nicolux2006/umbrel-apps`
+5. Find **Z-Wave JS UI** and install it.
+
+## Hardware
+
+The Z-Wave JS UI app maps the Aeotec Z-Stick 10 Pro's second CP2105 serial interface:
+
+`/dev/serial/by-id/usb-Silicon_Labs_CP2105_Dual_USB_to_UART_Bridge_Controller_00C3A0B9-if01-port0`
+
+The first interface (`if00-port0`) remains assigned to Zigbee2MQTT.
+
+## Home Assistant
+
+The Z-Wave JS UI WebSocket server is published on TCP port `3000`.
+In Home Assistant, configure the Z-Wave integration with:
+
+`ws://<umbrel-ip>:3000`
+
+Keep this port on your trusted local network. Do not expose it publicly.
+
+## Z-Wave security
+
+Generate and securely back up the S0/S2 security keys in Z-Wave JS UI before pairing secure devices.
