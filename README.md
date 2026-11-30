@@ -4,7 +4,7 @@ Community applications for umbrelOS, maintained by nicolux2006.
 
 ## Included apps
 
-- **Z-Wave JS UI**: Z-Wave network management for the Aeotec Z-Stick 10 Pro.
+- **Z-Wave JS UI**: Hardware-independent Z-Wave network management for compatible USB controllers.
 
 ## Install
 
@@ -15,13 +15,18 @@ Community applications for umbrelOS, maintained by nicolux2006.
    `https://github.com/nicolux2006/umbrel-apps`
 5. Find **Z-Wave JS UI** and install it.
 
-## Hardware
+## Supported hardware and first setup
 
-The Z-Wave JS UI app maps the Aeotec Z-Stick 10 Pro's second CP2105 serial interface:
+The app is not tied to a specific controller or USB serial path. It provides access to host devices and udev information so users can select the serial device exposed by their own Z-Wave controller.
 
-`/dev/serial/by-id/usb-Silicon_Labs_CP2105_Dual_USB_to_UART_Bridge_Controller_00C3A0B9-if01-port0`
+1. Connect a compatible Z-Wave USB controller to the Umbrel host.
+2. Open Z-Wave JS UI.
+3. Find the controller's stable path under `/dev/serial/by-id/` (recommended), or its device path such as `/dev/ttyACM0` or `/dev/ttyUSB0`.
+4. Select that path in the Z-Wave JS UI driver settings and start the driver.
 
-The first interface (`if00-port0`) remains assigned to Zigbee2MQTT.
+The serial path varies by controller and host. Do not assume that every device uses the same `ttyUSB` or `ttyACM` number.
+
+**Security note:** The app runs with privileged container access to support different USB serial controllers. Install it only on an Umbrel host you trust.
 
 ## Home Assistant
 
