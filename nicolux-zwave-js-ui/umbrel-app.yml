@@ -4,14 +4,12 @@ name: Z-Wave JS UI
 tagline: Manage your Z-Wave network
 icon: https://raw.githubusercontent.com/zwave-js/zwave-js-ui/master/docs/_images/app_logo.svg
 category: Automation
-version: "1.0.1"
+version: "1.1.0"
 port: 8091
 description: >-
-  Full-featured Z-Wave control panel for managing your Z-Wave network,
-  devices, controller, firmware updates and network diagnostics.
-
-  Configured for the Aeotec Z-Stick 10 Pro using its dedicated Z-Wave
-  serial interface.
+  Hardware-independent Z-Wave management for umbrelOS. Supports compatible
+  Z-Wave USB controllers from different manufacturers. Select the controller's
+  serial port during initial setup.
 developer: Z-Wave JS
 website: https://zwave-js.github.io/zwave-js-ui/
 submitter: nicolux2006
@@ -20,7 +18,8 @@ repo: https://github.com/zwave-js/zwave-js-ui
 support: https://github.com/zwave-js/zwave-js-ui/issues
 gallery: []
 releaseNotes: >-
-  Fix app listing metadata and update Z-Wave JS UI to 11.27.1.
+  Make USB controller access hardware-independent. Users select their own
+  Z-Wave serial device in the Z-Wave JS UI settings.
 dependencies: []
 path: ""
 defaultUsername: ""
