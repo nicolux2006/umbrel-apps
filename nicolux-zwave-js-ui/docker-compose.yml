@@ -1,3 +1,5 @@
+version: "3.7"
+
 services:
   app_proxy:
     environment:
@@ -5,7 +7,7 @@ services:
       APP_PORT: 8091
 
   server:
-    image: zwavejs/zwave-js-ui:11.27.0
+    image: zwavejs/zwave-js-ui:11.27.1
     restart: on-failure
     init: true
     environment:
