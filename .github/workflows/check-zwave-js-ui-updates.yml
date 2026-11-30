@@ -7,7 +7,6 @@ on:
 
 permissions:
   contents: write
-  pull-requests: write
 
 concurrency:
   group: zwave-js-ui-upstream-update
@@ -88,19 +87,13 @@ jobs:
           print(f"Files changed: {changed}")
           PY
 
-      - name: Open or update pull request
+      - name: Commit and publish update directly to app store
         if: steps.update.outputs.changed == 'true'
-        uses: peter-evans/create-pull-request@v7
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          commit-message: "Update Z-Wave JS UI to v${{ steps.update.outputs.version }}"
-          branch: automation/zwave-js-ui-upstream-update
-          delete-branch: true
-          title: "Update Z-Wave JS UI to v${{ steps.update.outputs.version }}"
-          body: |
-            Automated update detected from the official Z-Wave JS UI GitHub releases.
-
-            - Docker image: `zwavejs/zwave-js-ui:${{ steps.update.outputs.version }}`
-            - Umbrel app version: `${{ steps.update.outputs.version }}`
-
-            Both versions are kept in sync. Please review upstream release notes and verify the image before merging.
+        env:
+          VERSION: ${{ steps.update.outputs.version }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add nicolux-zwave-js-ui/docker-compose.yml nicolux-zwave-js-ui/umbrel-app.yml
+          git commit -m "Update Z-Wave JS UI to v${VERSION}"
+          git push origin HEAD:master
