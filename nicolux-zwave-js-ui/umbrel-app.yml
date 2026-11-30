@@ -2,9 +2,9 @@ manifestVersion: 1
 id: nicolux-zwave-js-ui
 name: Z-Wave JS UI
 tagline: Manage your Z-Wave network
-icon: https://raw.githubusercontent.com/zwave-js/zwave-js-ui/master/docs/_images/app_logo.svg
+icon: https://raw.githubusercontent.com/nicolux2006/umbrel-apps/master/nicolux-zwave-js-ui/icon.svg
 category: Automation
-version: "1.1.0"
+version: "1.1.1"
 port: 8091
 description: >-
   Hardware-independent Z-Wave management for umbrelOS. Supports compatible
@@ -18,8 +18,7 @@ repo: https://github.com/zwave-js/zwave-js-ui
 support: https://github.com/zwave-js/zwave-js-ui/issues
 gallery: []
 releaseNotes: >-
-  Make USB controller access hardware-independent. Users select their own
-  Z-Wave serial device in the Z-Wave JS UI settings.
+  Add a custom high-contrast app icon.
 dependencies: []
 path: ""
 defaultUsername: ""
