@@ -104,6 +104,3 @@ jobs:
             - Umbrel app version: `${{ steps.update.outputs.version }}`
 
             Both versions are kept in sync. Please review upstream release notes and verify the image before merging.
-          labels: |
-            dependencies
-            automated
