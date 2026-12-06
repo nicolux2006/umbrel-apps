@@ -4,7 +4,7 @@ Community applications for umbrelOS, maintained by nicolux2006.
 
 ## Included apps
 
-- **Z-Wave JS UI**: Hardware-independent Z-Wave network management for compatible USB controllers.
+- **Z-Wave JS UI** (`zwave-js-ui`): Hardware-independent Z-Wave network management for compatible USB controllers.
 - **InfiniDysk**: Usenet-backed virtual media library with a SABnzbd-compatible API, WebDAV and on-demand streaming for Jellyfin and other media servers.
 
 ## Install
