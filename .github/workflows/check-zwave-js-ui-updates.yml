@@ -35,7 +35,7 @@ jobs:
               api,
               headers={
                   "Accept": "application/vnd.github+json",
-                  "User-Agent": "nicolux2006-umbrel-app-store-updater",
+                  "User-Agent": "umbrel-app-store-updater",
               },
           )
           with urllib.request.urlopen(request, timeout=30) as response:
@@ -50,8 +50,8 @@ jobs:
           if not re.fullmatch(r"\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?", version):
               raise SystemExit(f"Unexpected upstream version tag: {tag}")
 
-          compose_path = Path("nicolux-zwave-js-ui/docker-compose.yml")
-          manifest_path = Path("nicolux-zwave-js-ui/umbrel-app.yml")
+          compose_path = Path("zwave-js-ui/docker-compose.yml")
+          manifest_path = Path("zwave-js-ui/umbrel-app.yml")
 
           compose = compose_path.read_text()
           manifest = manifest_path.read_text()
@@ -94,6 +94,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add nicolux-zwave-js-ui/docker-compose.yml nicolux-zwave-js-ui/umbrel-app.yml
+          git add zwave-js-ui/docker-compose.yml zwave-js-ui/umbrel-app.yml
           git commit -m "Update Z-Wave JS UI to v${VERSION}"
           git push origin HEAD:master
