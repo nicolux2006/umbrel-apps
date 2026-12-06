@@ -9,7 +9,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: zwave-js-ui-upstream-update
+  group: nicolux-zwave-js-ui-upstream-update
   cancel-in-progress: false
 
 jobs:
@@ -31,60 +31,43 @@ jobs:
           from pathlib import Path
 
           api = "https://api.github.com/repos/zwave-js/zwave-js-ui/releases/latest"
-          request = urllib.request.Request(
-              api,
-              headers={
-                  "Accept": "application/vnd.github+json",
-                  "User-Agent": "umbrel-app-store-updater",
-              },
-          )
+          request = urllib.request.Request(api, headers={"Accept": "application/vnd.github+json", "User-Agent": "nicolux-umbrel-app-store-updater"})
           with urllib.request.urlopen(request, timeout=30) as response:
               release = json.load(response)
 
           if release.get("draft") or release.get("prerelease"):
               raise SystemExit("Latest release is not a stable release.")
-
           tag = release["tag_name"]
           version = tag.removeprefix("v")
-
           if not re.fullmatch(r"\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?", version):
               raise SystemExit(f"Unexpected upstream version tag: {tag}")
 
-          compose_path = Path("zwave-js-ui/docker-compose.yml")
-          manifest_path = Path("zwave-js-ui/umbrel-app.yml")
-
+          compose_path = Path("nicolux-zwave-js-ui/docker-compose.yml")
+          manifest_path = Path("nicolux-zwave-js-ui/umbrel-app.yml")
           compose = compose_path.read_text()
           manifest = manifest_path.read_text()
-
           compose_updated, compose_count = re.subn(
-              r"(?m)^(\s*image:\s*zwavejs/zwave-js-ui:)[^\s]+$",
+              r"(?m)^([ \t]*image:[ \t]*zwavejs/zwave-js-ui:)[^\s]+$",
               lambda match: match.group(1) + version,
               compose,
           )
           manifest_updated, manifest_count = re.subn(
-              r'(?m)^(version:\s*)["\']?[^"\'\s]+["\']?\s*$',
-              lambda match: match.group(1) + f'"{version}"',
+              r'(?m)^(version:[ \t]*)"?[^"\s]+"?([ \t]*)$',
+              lambda match: match.group(1) + f'"{version}"' + match.group(2),
               manifest,
               count=1,
           )
 
           if compose_count != 1 or manifest_count != 1:
-              raise SystemExit(
-                  "Could not safely update exactly one Docker image and one app version."
-              )
-
+              raise SystemExit("Could not safely update the expected image and manifest version fields.")
           changed = compose_updated != compose or manifest_updated != manifest
           if changed:
               compose_path.write_text(compose_updated)
               manifest_path.write_text(manifest_updated)
-
           with open(os.environ["GITHUB_OUTPUT"], "a") as output:
               output.write(f"changed={'true' if changed else 'false'}\n")
               output.write(f"version={version}\n")
-
-          print(f"Upstream stable release: {tag}")
-          print(f"Umbrel app version will match: {version}")
-          print(f"Files changed: {changed}")
+          print(f"Upstream stable release: {tag}; app version: {version}; changed: {changed}")
           PY
 
       - name: Commit and publish update directly to app store
@@ -94,6 +77,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add zwave-js-ui/docker-compose.yml zwave-js-ui/umbrel-app.yml
+          git add nicolux-zwave-js-ui/docker-compose.yml nicolux-zwave-js-ui/umbrel-app.yml
           git commit -m "Update Z-Wave JS UI to v${VERSION}"
           git push origin HEAD:master
