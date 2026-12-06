@@ -1,0 +1,28 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      APP_HOST: infinidysk_server_1
+      APP_PORT: 3000
+
+  server:
+    image: ghcr.io/infinidysk/infinidysk-next:2.0.0
+    restart: unless-stopped
+    init: true
+    environment:
+      PUID: ${PUID:-1000}
+      PGID: ${PGID:-1000}
+      TZ: ${TZ:-Europe/Vienna}
+    ports:
+      - "3000:3000"
+    volumes:
+      - ${APP_DATA_DIR}/config:/config
+      - /mnt:/mnt:rshared
+      - /sys/devices/virtual/bdi:/sys/devices/virtual/bdi:rw
+    devices:
+      - /dev/fuse:/dev/fuse
+    cap_add:
+      - SYS_ADMIN
+    security_opt:
+      - apparmor:unconfined
