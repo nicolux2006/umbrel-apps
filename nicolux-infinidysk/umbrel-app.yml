@@ -2,12 +2,10 @@ manifestVersion: 1
 id: nicolux-infinidysk
 storage:
   dataRoot: data
-name: InfiniDysk
-tagline: Stream your media library directly from Usenet
-icon: https://raw.githubusercontent.com/nicolux2006/umbrel-apps/master/nicolux-infinidysk/icon.svg
 category: Media
+name: InfiniDysk
 version: "2.0.0"
-port: 3190
+tagline: Stream your media library directly from Usenet
 description: >-
   Create the admin account after installation, then add your Usenet provider.
   InfiniDysk provides a SABnzbd-compatible API for Sonarr and Radarr, and
