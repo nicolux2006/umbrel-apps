@@ -9,7 +9,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: infinidysk-upstream-update
+  group: nicolux-infinidysk-upstream-update
   cancel-in-progress: false
 
 jobs:
@@ -31,34 +31,25 @@ jobs:
           from pathlib import Path
 
           api = "https://api.github.com/repos/infinidysk/infinidysk/releases?per_page=100"
-          request = urllib.request.Request(
-              api,
-              headers={
-                  "Accept": "application/vnd.github+json",
-                  "User-Agent": "nicolux2006-umbrel-app-store-updater",
-              },
-          )
+          request = urllib.request.Request(api, headers={"Accept": "application/vnd.github+json", "User-Agent": "nicolux-umbrel-app-store-updater"})
           with urllib.request.urlopen(request, timeout=30) as response:
               releases = json.load(response)
 
-          stable_2x = []
+          stable_releases = []
           for release in releases:
               if release.get("draft") or release.get("prerelease"):
                   continue
               match = re.fullmatch(r"v(2)\.(\d+)\.(\d+)", release.get("tag_name", ""))
               if match:
-                  version_key = tuple(int(part) for part in match.groups())
-                  stable_2x.append((version_key, release["tag_name"]))
+                  stable_releases.append((tuple(int(part) for part in match.groups()), release["tag_name"]))
 
-          if not stable_2x:
+          if not stable_releases:
               raise SystemExit("No stable InfiniDysk 2.x release found.")
 
-          _, tag = max(stable_2x, key=lambda item: item[0])
+          _, tag = max(stable_releases, key=lambda item: item[0])
           version = tag.removeprefix("v")
-
-          compose_path = Path("infinidysk/docker-compose.yml")
-          manifest_path = Path("infinidysk/umbrel-app.yml")
-
+          compose_path = Path("nicolux-infinidysk/docker-compose.yml")
+          manifest_path = Path("nicolux-infinidysk/umbrel-app.yml")
           compose = compose_path.read_text()
           manifest = manifest_path.read_text()
 
@@ -75,9 +66,7 @@ jobs:
           )
 
           if compose_count != 1 or manifest_count != 1:
-              raise SystemExit(
-                  "Could not safely update exactly one Docker image and one app version."
-              )
+              raise SystemExit("Could not safely update the expected image and manifest version fields.")
 
           changed = compose_updated != compose or manifest_updated != manifest
           if changed:
@@ -87,11 +76,7 @@ jobs:
           with open(os.environ["GITHUB_OUTPUT"], "a") as output:
               output.write(f"changed={'true' if changed else 'false'}\n")
               output.write(f"version={version}\n")
-              output.write(f"tag={tag}\n")
-
-          print(f"Upstream stable release: {tag}")
-          print(f"Umbrel app version: {version}")
-          print(f"Files changed: {changed}")
+          print(f"Upstream stable release: {tag}; app version: {version}; changed: {changed}")
           PY
 
       - name: Commit and publish update directly to app store
@@ -101,6 +86,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add infinidysk/docker-compose.yml infinidysk/umbrel-app.yml
+          git add nicolux-infinidysk/docker-compose.yml nicolux-infinidysk/umbrel-app.yml
           git commit -m "Update InfiniDysk to v${VERSION}"
           git push origin HEAD:master
