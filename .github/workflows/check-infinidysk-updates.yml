@@ -45,7 +45,7 @@ jobs:
           for release in releases:
               if release.get("draft") or release.get("prerelease"):
                   continue
-              match = re.fullmatch(r"v(2)\\.(\\d+)\\.(\\d+)", release.get("tag_name", ""))
+              match = re.fullmatch(r"v(2)\.(\d+)\.(\d+)", release.get("tag_name", ""))
               if match:
                   version_key = tuple(int(part) for part in match.groups())
                   stable_2x.append((version_key, release["tag_name"]))
@@ -63,12 +63,12 @@ jobs:
           manifest = manifest_path.read_text()
 
           compose_updated, compose_count = re.subn(
-              r"(?m)^(\\s*image:\\s*ghcr\\.io/infinidysk/infinidysk-next:)v?[^\\s]+$",
+              r"(?m)^(\s*image:\s*ghcr\.io/infinidysk/infinidysk-next:)v?[^\s]+$",
               lambda match: match.group(1) + f"v{version}",
               compose,
           )
           manifest_updated, manifest_count = re.subn(
-              r'(?m)^(version:\\s*)"?[^"\\s]+"?\\s*$',
+              r'(?m)^(version:\s*)"?[^"\s]+"?\s*$',
               lambda match: match.group(1) + f'"{version}"',
               manifest,
               count=1,
@@ -85,9 +85,9 @@ jobs:
               manifest_path.write_text(manifest_updated)
 
           with open(os.environ["GITHUB_OUTPUT"], "a") as output:
-              output.write(f"changed={'true' if changed else 'false'}\\n")
-              output.write(f"version={version}\\n")
-              output.write(f"tag={tag}\\n")
+              output.write(f"changed={'true' if changed else 'false'}\n")
+              output.write(f"version={version}\n")
+              output.write(f"tag={tag}\n")
 
           print(f"Upstream stable release: {tag}")
           print(f"Umbrel app version: {version}")
