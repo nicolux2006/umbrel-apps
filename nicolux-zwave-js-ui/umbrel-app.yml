@@ -6,6 +6,7 @@ category: Automation
 name: Z-Wave JS UI
 version: "11.27.1"
 tagline: Manage your Z-Wave network
+icon: https://raw.githubusercontent.com/nicolux2006/umbrel-apps/master/nicolux-zwave-js-ui/icon.svg
 description: >-
   Hardware-independent Z-Wave management for umbrelOS. Supports compatible
   Z-Wave USB controllers from different manufacturers. Select the controller's
