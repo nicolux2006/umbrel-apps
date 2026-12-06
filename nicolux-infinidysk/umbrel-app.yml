@@ -1,0 +1,33 @@
+manifestVersion: 1
+id: nicolux-infinidysk
+storage:
+  dataRoot: data
+name: InfiniDysk
+tagline: Stream your media library directly from Usenet
+icon: https://raw.githubusercontent.com/nicolux2006/umbrel-apps/master/nicolux-infinidysk/icon.svg
+category: Media
+version: "2.0.0"
+port: 3190
+description: >-
+  Create the admin account after installation, then add your Usenet provider.
+  InfiniDysk provides a SABnzbd-compatible API for Sonarr and Radarr, and
+  exposes media for Jellyfin over WebDAV or STRM files. It streams supported
+  releases from your Usenet provider on demand rather than downloading the
+  complete release to local storage.
+
+  InfiniDysk requires FUSE and elevated container capabilities to provide its
+  virtual filesystem.
+releaseNotes: >-
+  Initial Umbrel community app package for InfiniDysk 2.0.0.
+developer: InfiniDysk
+website: https://www.infinidysk.com/
+dependencies: []
+repo: https://github.com/infinidysk/infinidysk
+support: https://github.com/infinidysk/infinidysk/issues
+port: 3190
+gallery: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+submitter: nicolux2006
+submission: https://github.com/nicolux2006/umbrel-apps
