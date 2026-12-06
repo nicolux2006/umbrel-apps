@@ -68,42 +68,7 @@ jobs:
               compose,
           )
           manifest_updated, manifest_count = re.subn(
-              r'(?m)^(version:[ \t]*)"?[^"\s]+"?([ \t]*)
-              manifest,
-              count=1,
-          )
-
-          if compose_count != 1 or manifest_count != 1:
-              raise SystemExit(
-                  "Could not safely update exactly one Docker image and one app version."
-              )
-
-          changed = compose_updated != compose or manifest_updated != manifest
-          if changed:
-              compose_path.write_text(compose_updated)
-              manifest_path.write_text(manifest_updated)
-
-          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
-              output.write(f"changed={'true' if changed else 'false'}\n")
-              output.write(f"version={version}\n")
-              output.write(f"tag={tag}\n")
-
-          print(f"Upstream stable release: {tag}")
-          print(f"Umbrel app version: {version}")
-          print(f"Files changed: {changed}")
-          PY
-
-      - name: Commit and publish update directly to app store
-        if: steps.update.outputs.changed == 'true'
-        env:
-          VERSION: ${{ steps.update.outputs.version }}
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add infinidysk/docker-compose.yml infinidysk/umbrel-app.yml
-          git commit -m "Update InfiniDysk to v${VERSION}"
-          git push origin HEAD:master
-,
+              r'(?m)^(version:[ \t]*)"?[^"\s]+"?([ \t]*)$',
               lambda match: match.group(1) + f'"{version}"' + match.group(2),
               manifest,
               count=1,
