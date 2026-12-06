@@ -5,6 +5,7 @@ Community applications for umbrelOS, maintained by nicolux2006.
 ## Included apps
 
 - **Z-Wave JS UI**: Hardware-independent Z-Wave network management for compatible USB controllers.
+- **InfiniDysk**: Usenet-backed virtual media library with a SABnzbd-compatible API, WebDAV and on-demand streaming for Jellyfin and other media servers.
 
 ## Install
 
@@ -13,9 +14,24 @@ Community applications for umbrelOS, maintained by nicolux2006.
 3. Select **Community App Stores**.
 4. Add this repository:
    `https://github.com/nicolux2006/umbrel-apps`
-5. Find **Z-Wave JS UI** and install it.
+5. Find the desired app and install it.
 
-## Supported hardware and first setup
+## InfiniDysk
+
+This app packages the official InfiniDysk container and uses the original upstream project logo. It stores its configuration in the Umbrel app data directory and keeps the official FUSE mount and shared mount configuration required by InfiniDysk 2.x.
+
+After installation:
+
+1. Open InfiniDysk and create the initial administrator account before exposing it beyond your trusted network.
+2. Add your Usenet provider in the InfiniDysk settings.
+3. Add InfiniDysk to Sonarr and Radarr as a SABnzbd-compatible download client.
+4. Configure the Jellyfin library integration using InfiniDysk's WebDAV or STRM options as described in the [upstream documentation](https://www.infinidysk.com/v2/).
+
+The app does not publish TCP port 3000 directly on the Umbrel host. Umbrel's app proxy handles browser access, and other apps on the Umbrel Docker network can reach the service at `http://infinidysk_server_1:3000`.
+
+**Important:** InfiniDysk requires FUSE and elevated container capabilities to provide its virtual filesystem. The container is granted access to `/dev/fuse`, `SYS_ADMIN`, and the host's shared `/mnt` mount. Install it only on an Umbrel host you trust.
+
+## Z-Wave JS UI
 
 The app is not tied to a specific controller or USB serial path. It provides access to host devices and udev information so users can select the serial device exposed by their own Z-Wave controller.
 
