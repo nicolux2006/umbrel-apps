@@ -19,7 +19,7 @@ jobs:
       - name: Check out app store
         uses: actions/checkout@v5
 
-      - name: Check latest stable 2.x release and update app versions
+      - name: Find latest stable 2.x release and update app versions
         id: update
         shell: bash
         run: |
@@ -30,7 +30,7 @@ jobs:
           import urllib.request
           from pathlib import Path
 
-          api = "https://api.github.com/repos/infinidysk/infinidysk/releases/latest"
+          api = "https://api.github.com/repos/infinidysk/infinidysk/releases?per_page=100"
           request = urllib.request.Request(
               api,
               headers={
@@ -39,19 +39,23 @@ jobs:
               },
           )
           with urllib.request.urlopen(request, timeout=30) as response:
-              release = json.load(response)
+              releases = json.load(response)
 
-          if release.get("draft") or release.get("prerelease"):
-              raise SystemExit("Latest release is not a stable release.")
+          stable_2x = []
+          for release in releases:
+              if release.get("draft") or release.get("prerelease"):
+                  continue
+              match = re.fullmatch(r"v(2)\\.(\\d+)\\.(\\d+)", release.get("tag_name", ""))
+              if match:
+                  version_key = tuple(int(part) for part in match.groups())
+                  stable_2x.append((version_key, release["tag_name"]))
 
-          tag = release["tag_name"]
+          if not stable_2x:
+              raise SystemExit("No stable InfiniDysk 2.x release found.")
+
+          _, tag = max(stable_2x, key=lambda item: item[0])
           version = tag.removeprefix("v")
 
-          if not re.fullmatch(r"2\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?", version):
-              raise SystemExit(f"Unexpected stable InfiniDysk 2.x version: {tag}")
-
-          # Keep this app on the current stable major (2.x). The upstream project
-          # publishes v2 releases on main and still maintains 1.x separately.
           compose_path = Path("infinidysk/docker-compose.yml")
           manifest_path = Path("infinidysk/umbrel-app.yml")
 
@@ -59,12 +63,12 @@ jobs:
           manifest = manifest_path.read_text()
 
           compose_updated, compose_count = re.subn(
-              r"(?m)^(\s*image:\s*ghcr\.io/infinidysk/infinidysk-next:)[^\s]+$",
-              lambda match: match.group(1) + version,
+              r"(?m)^(\\s*image:\\s*ghcr\\.io/infinidysk/infinidysk-next:)v?[^\\s]+$",
+              lambda match: match.group(1) + f"v{version}",
               compose,
           )
           manifest_updated, manifest_count = re.subn(
-              r'(?m)^(version:\s*)["\']?[^"\'\s]+["\']?\s*$',
+              r'(?m)^(version:\\s*)"?[^"\\s]+"?\\s*$',
               lambda match: match.group(1) + f'"{version}"',
               manifest,
               count=1,
@@ -81,11 +85,12 @@ jobs:
               manifest_path.write_text(manifest_updated)
 
           with open(os.environ["GITHUB_OUTPUT"], "a") as output:
-              output.write(f"changed={'true' if changed else 'false'}\n")
-              output.write(f"version={version}\n")
+              output.write(f"changed={'true' if changed else 'false'}\\n")
+              output.write(f"version={version}\\n")
+              output.write(f"tag={tag}\\n")
 
           print(f"Upstream stable release: {tag}")
-          print(f"Umbrel app version will match: {version}")
+          print(f"Umbrel app version: {version}")
           print(f"Files changed: {changed}")
           PY
 
