@@ -1,0 +1,20 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      APP_HOST: nicolux-zwave-js-ui_server_1
+      APP_PORT: 8091
+
+  server:
+    image: zwavejs/zwave-js-ui:11.27.1
+    restart: on-failure
+    init: true
+    privileged: true
+    environment:
+      TZ: ${TZ:-Europe/Vienna}
+    volumes:
+      - ${APP_DATA_DIR}/data:/usr/src/app/store
+      - /run/udev:/run/udev:ro
+    ports:
+      - "3000:3000"
