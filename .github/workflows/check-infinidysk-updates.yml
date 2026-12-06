@@ -1,0 +1,101 @@
+name: Check InfiniDysk releases
+
+on:
+  schedule:
+    - cron: "31 7 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: infinidysk-upstream-update
+  cancel-in-progress: false
+
+jobs:
+  check-upstream-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out app store
+        uses: actions/checkout@v5
+
+      - name: Check latest stable 2.x release and update app versions
+        id: update
+        shell: bash
+        run: |
+          python3 <<'PY'
+          import json
+          import os
+          import re
+          import urllib.request
+          from pathlib import Path
+
+          api = "https://api.github.com/repos/infinidysk/infinidysk/releases/latest"
+          request = urllib.request.Request(
+              api,
+              headers={
+                  "Accept": "application/vnd.github+json",
+                  "User-Agent": "nicolux2006-umbrel-app-store-updater",
+              },
+          )
+          with urllib.request.urlopen(request, timeout=30) as response:
+              release = json.load(response)
+
+          if release.get("draft") or release.get("prerelease"):
+              raise SystemExit("Latest release is not a stable release.")
+
+          tag = release["tag_name"]
+          version = tag.removeprefix("v")
+
+          if not re.fullmatch(r"2\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?", version):
+              raise SystemExit(f"Unexpected stable InfiniDysk 2.x version: {tag}")
+
+          # Keep this app on the current stable major (2.x). The upstream project
+          # publishes v2 releases on main and still maintains 1.x separately.
+          compose_path = Path("infinidysk/docker-compose.yml")
+          manifest_path = Path("infinidysk/umbrel-app.yml")
+
+          compose = compose_path.read_text()
+          manifest = manifest_path.read_text()
+
+          compose_updated, compose_count = re.subn(
+              r"(?m)^(\s*image:\s*ghcr\.io/infinidysk/infinidysk-next:)[^\s]+$",
+              lambda match: match.group(1) + version,
+              compose,
+          )
+          manifest_updated, manifest_count = re.subn(
+              r'(?m)^(version:\s*)["\']?[^"\'\s]+["\']?\s*$',
+              lambda match: match.group(1) + f'"{version}"',
+              manifest,
+              count=1,
+          )
+
+          if compose_count != 1 or manifest_count != 1:
+              raise SystemExit(
+                  "Could not safely update exactly one Docker image and one app version."
+              )
+
+          changed = compose_updated != compose or manifest_updated != manifest
+          if changed:
+              compose_path.write_text(compose_updated)
+              manifest_path.write_text(manifest_updated)
+
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              output.write(f"changed={'true' if changed else 'false'}\n")
+              output.write(f"version={version}\n")
+
+          print(f"Upstream stable release: {tag}")
+          print(f"Umbrel app version will match: {version}")
+          print(f"Files changed: {changed}")
+          PY
+
+      - name: Commit and publish update directly to app store
+        if: steps.update.outputs.changed == 'true'
+        env:
+          VERSION: ${{ steps.update.outputs.version }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add infinidysk/docker-compose.yml infinidysk/umbrel-app.yml
+          git commit -m "Update InfiniDysk to v${VERSION}"
+          git push origin HEAD:master
