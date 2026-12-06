@@ -1,0 +1,27 @@
+manifestVersion: 1
+id: nicolux-zwave-js-ui
+storage:
+  dataRoot: data
+name: Z-Wave JS UI
+tagline: Manage your Z-Wave network
+icon: https://raw.githubusercontent.com/nicolux2006/umbrel-apps/master/nicolux-zwave-js-ui/icon.svg
+category: Automation
+version: "11.27.1"
+port: 8091
+description: >-
+  Hardware-independent Z-Wave management for umbrelOS. Supports compatible
+  Z-Wave USB controllers from different manufacturers. Select the controller's
+  serial port during initial setup.
+releaseNotes: >-
+  Initial package with the upstream Z-Wave JS UI version 11.27.1.
+developer: Z-Wave JS
+website: https://zwave-js.github.io/zwave-js-ui/
+dependencies: []
+repo: https://github.com/zwave-js/zwave-js-ui
+support: https://github.com/zwave-js/zwave-js-ui/issues
+gallery: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+submitter: nicolux2006
+submission: https://github.com/nicolux2006/umbrel-apps
