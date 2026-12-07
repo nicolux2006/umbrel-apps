@@ -7,7 +7,7 @@ services:
       APP_PORT: 8091
 
   server:
-    image: zwavejs/zwave-js-ui:11.27.1
+    image: zwavejs/zwave-js-ui:11.27.3
     restart: on-failure
     init: true
     privileged: true

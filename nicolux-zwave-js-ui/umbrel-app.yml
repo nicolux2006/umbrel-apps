@@ -4,7 +4,7 @@ storage:
   dataRoot: data
 category: Automation
 name: Z-Wave JS UI
-version: "11.27.1"
+version: "11.27.3"
 tagline: Manage your Z-Wave network
 icon: https://cdn.jsdelivr.net/gh/nicolux2006/umbrel-apps@master/nicolux-zwave-js-ui/icon.svg
 description: >-
