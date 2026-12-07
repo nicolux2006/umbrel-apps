@@ -4,7 +4,7 @@ storage:
   dataRoot: data
 category: Media
 name: InfiniDysk
-version: "2.0.0"
+version: "2.1.0"
 tagline: Stream your media library directly from Usenet
 icon: https://cdn.jsdelivr.net/gh/nicolux2006/umbrel-apps@master/nicolux-infinidysk/icon.svg
 description: >-
