@@ -7,7 +7,7 @@ services:
       APP_PORT: 3000
 
   server:
-    image: ghcr.io/infinidysk/infinidysk-next:v2.2.0
+    image: ghcr.io/infinidysk/infinidysk-next:v2.3.0
     restart: unless-stopped
     init: true
     environment:
