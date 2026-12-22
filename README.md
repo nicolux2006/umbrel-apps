@@ -50,3 +50,7 @@ The Z-Wave JS UI WebSocket server is published on TCP port `3000`. In Home Assis
 ## Z-Wave security
 
 Generate and securely back up the S0/S2 security keys in Z-Wave JS UI before pairing secure devices.
+
+## Contact
+
+[contact@nicolux2006.at](mailto:contact@nicolux2006.at)
